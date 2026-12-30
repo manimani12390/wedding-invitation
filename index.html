@@ -350,7 +350,8 @@ h2.title{color:var(--bronze)}
 .parents b{color:var(--bronze)}
 .parents .rel{color:var(--sage-deep)}
 .invite-line{color:#7A5C48;margin-top:22px}
-#save{background:linear-gradient(180deg,var(--champagne-bg),var(--blush) 58%,var(--cream))}
+#save{background:linear-gradient(180deg,var(--champagne-bg),var(--blush) 58%,var(--cream));cursor:pointer}
+#save:has(.scroll-open){cursor:default}
 .scroll-rod{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--olive-bronze))}
 .scroll-body{background:linear-gradient(180deg,var(--pearl),var(--cream) 55%,var(--panel));
  border-left-color:rgba(177,134,90,.65);border-right-color:rgba(177,134,90,.65);
@@ -724,10 +725,10 @@ footer .dev{line-height:1.75;padding:.18em .1em .1em}
    </div></div>
    <div class="scroll-rod"></div>
    <div class="tassel-zone">
-    <button class="tassel" id="tassel" type="button" aria-label="Pull the tassel to reveal the date" aria-expanded="false">
+    <button class="tassel" id="tassel" type="button" aria-label="Tap or pull the tassel to reveal the date" aria-expanded="false">
      <span class="cord"></span><span class="bead"></span><span class="fringe"></span>
     </button>
-    <p class="pull-hint" id="pullHint">Pull the tassel</p>
+    <p class="pull-hint" id="pullHint">Tap or pull the tassel</p>
    </div>
   </div>
  </section>
@@ -1092,15 +1093,22 @@ if("IntersectionObserver" in window){
  lineGroups.forEach(function(g){io.observe(g);});
 }else{lineGroups.forEach(function(g){g.classList.add("in");});}
 
-/* ---------- save-the-date tassel ---------- */
-var scrollWrap=$("#scrollWrap"),tassel=$("#tassel"),hint=$("#pullHint"),dragY=null,dragged=false;
+/* ---------- save-the-date scroll: tap anywhere, or pull the tassel ---------- */
+var saveSection=$("#save"),scrollWrap=$("#scrollWrap"),tassel=$("#tassel"),hint=$("#pullHint"),dragY=null,dragged=false;
 function toggleScroll(force){
  var open=typeof force==="boolean"?force:!scrollWrap.classList.contains("scroll-open");
  scrollWrap.classList.toggle("scroll-open",open);
  tassel.setAttribute("aria-expanded",open?"true":"false");
- hint.textContent=open?"":"Pull the tassel";
+ hint.textContent=open?"":"Tap or pull the tassel";
  hint.style.display=open?"none":"";
 }
+/* A tap or click anywhere in the section — heading, scroll, tassel or
+   the space around them — opens the scroll, for guests who don't think
+   to pull. It only ever opens, so a stray tap can't hide the date again.
+   A scroll/swipe through the section doesn't fire a click, so passing
+   by won't trigger it. This also covers keyboard activation of the
+   tassel button, whose click bubbles up to the section. */
+saveSection.addEventListener("click",function(){toggleScroll(true);});
 tassel.addEventListener("pointerdown",function(e){dragY=e.clientY;dragged=false;
  try{tassel.setPointerCapture(e.pointerId);}catch(err){}});
 tassel.addEventListener("pointermove",function(e){
@@ -1109,7 +1117,7 @@ tassel.addEventListener("pointermove",function(e){
  if(dy>14)dragged=true;
  if(dy>55){toggleScroll(true);dragY=null;}
 });
-tassel.addEventListener("pointerup",function(){dragY=null;if(!dragged)toggleScroll();});
+tassel.addEventListener("pointerup",function(){dragY=null;if(!dragged)toggleScroll(true);});
 tassel.addEventListener("pointercancel",function(){dragY=null;});
 
 /* ---------- countdown + calendar ---------- */
@@ -1278,7 +1286,7 @@ if(studio){
   Array.prototype.forEach.call(clone.querySelectorAll(".fade-line"),
    function(el){el.classList.remove("fade-line");el.removeAttribute("style");});
   var cHint=clone.querySelector("#pullHint");
-  if(cHint){cHint.textContent="Pull the tassel";cHint.style.display="";}
+  if(cHint){cHint.textContent="Tap or pull the tassel";cHint.style.display="";}
   var cTassel=clone.querySelector("#tassel");
   if(cTassel)cTassel.setAttribute("aria-expanded","false");
   ["#cdD","#cdH","#cdM","#cdS"].forEach(function(sel){
