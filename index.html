@@ -449,6 +449,20 @@ html:not(.js) .pull-hint{display:none}
  bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
  width:max-content;max-width:92vw;text-align:center;font-size:11.5px;line-height:1.45;
  color:#7A5C48;background:rgba(255,248,238,.78);padding:6px 14px;border-radius:999px}
+/* Devanagari matras (ि ी े ै ं) rise well above the headline, and the
+   gradient-clipped cover title only paints inside its own box, so every
+   Hindi line gets a taller line box plus top/bottom padding for the
+   matras to paint in. Negative margins hand most of that space back so
+   the cover layout keeps its size and alignment. */
+.cover-dev,.cover-shloka,.book h1.dev,.shubh,footer .dev{overflow:visible}
+.cover-dev{line-height:1.9;padding:.24em .12em .1em;margin:-.2em 0 -.06em}
+.cover-shloka{line-height:1.95;padding:.2em .12em .08em;margin:2px 0 -4px}
+.book h1.dev{line-height:1.7;padding:.3em .14em .2em;margin:-.2em 0 -.16em}
+.shubh{line-height:1.75;padding:.18em .1em .1em}
+footer .dev{line-height:1.75;padding:.18em .1em .1em}
+/* hand the title's extra matra room back below it */
+.book .seal{margin-top:8px}
+.book .tap{margin-top:20px}
 </style>
 </head>
 <body class="locked">
