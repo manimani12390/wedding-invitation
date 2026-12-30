@@ -558,6 +558,19 @@ html:not(.js) #garland{display:none!important}
    centred above the M&P monogram. The 1148px source stays crisp
    (HD) at this display size. */
 #invitation .shubh-art{width:clamp(236px,64vw,318px);height:auto;margin:0 auto}
+/* ---------- cover: one text style for all three Hindi lines ----------
+   ॥ श्री गणेशाय नमः ॥, the shloka, and ॥ शुभ विवाह ॥ share the
+   same Devanagari serif, weight, letter-spacing, dusty-rose colour
+   and soft halo, so they read as one matching set. Their sizes stay
+   as set (शुभ विवाह smaller than before, still the heading), and
+   each line keeps its tall line box and padding so every matra
+   above the headline stays fully visible. */
+.book-front .cover-dev,.book-front .cover-shloka,.book-front h1.dev{
+ font-family:"Noto Serif Devanagari",serif;font-style:normal;font-weight:600;
+ letter-spacing:.03em;color:var(--rose-text);
+ background:none;-webkit-background-clip:border-box;background-clip:border-box;
+ -webkit-text-fill-color:var(--rose-text);
+ text-shadow:0 1px 0 rgba(255,250,241,.95),0 0 14px rgba(255,250,241,.9)}
 </style>
 </head>
 <body class="locked">
