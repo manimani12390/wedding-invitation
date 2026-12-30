@@ -1104,7 +1104,8 @@ function toggleScroll(force){
  var open=typeof force==="boolean"?force:!scrollWrap.classList.contains("scroll-open");
  scrollWrap.classList.toggle("scroll-open",open);
  tassel.setAttribute("aria-expanded",open?"true":"false");
- hint.textContent=open?"Wednesday · 10 February 2027":"Pull the tassel";
+ hint.textContent=open?"":"Pull the tassel";
+ hint.style.display=open?"none":"";
 }
 tassel.addEventListener("pointerdown",function(e){dragY=e.clientY;dragged=false;
  try{tassel.setPointerCapture(e.pointerId);}catch(err){}});
@@ -1304,7 +1305,7 @@ if(studio){
   Array.prototype.forEach.call(clone.querySelectorAll(".fade-line"),
    function(el){el.classList.remove("fade-line");el.removeAttribute("style");});
   var cHint=clone.querySelector("#pullHint");
-  if(cHint)cHint.textContent="Pull the tassel";
+  if(cHint){cHint.textContent="Pull the tassel";cHint.style.display="";}
   var cTassel=clone.querySelector("#tassel");
   if(cTassel)cTassel.setAttribute("aria-expanded","false");
   ["#cdD","#cdH","#cdM","#cdS"].forEach(function(sel){
