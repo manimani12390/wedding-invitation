@@ -8,7 +8,7 @@
 <title>Manishi &amp; Prashant — ॥ शुभ विवाह ॥</title>
 <script>document.documentElement.classList.add("js");</script>
 <noscript><style>
-#cover,#musicPill,#studioBtn,#studio{display:none!important}
+#cover,#musicPill{display:none!important}
 body.locked{overflow:auto!important;height:auto!important}
 body.locked main{opacity:1!important;transform:none!important}
 .fade-line{opacity:1!important;transform:none!important}
@@ -193,30 +193,6 @@ footer .sig{font-family:"Playfair Display",serif;font-size:24px;color:var(--gold
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 }
-/* ---------- STUDIO (editor only) ---------- */
-#studioBtn{position:fixed;left:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
- z-index:85;border:1px solid var(--gold);border-radius:999px;padding:11px 18px;font-weight:800;font-size:13px;
- background:linear-gradient(135deg,var(--rose-deep),var(--bronze));color:var(--gold-l);box-shadow:0 10px 26px rgba(0,0,0,.45)}
-#studio{position:fixed;inset:auto 0 0 0;z-index:86;max-height:86dvh;overflow-y:auto;background:#FFF8EE;color:var(--ink);
- border-top:3px solid var(--gold);border-radius:22px 22px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.5);
- transform:translateY(105%);transition:transform .45s cubic-bezier(.5,.05,.25,1);padding:22px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#studio.open{transform:none}
-#studio .wrap{max-width:640px;margin:0 auto}
-#studio h2{font-size:24px;margin:0;color:var(--bronze)}
-#studio p{font-size:14px;line-height:1.55;color:#6D5B3F}
-#studioClose{float:right;border:1px solid var(--rose-deep);background:none;color:var(--rose-deep);border-radius:999px;padding:8px 16px;font-weight:800}
-.slot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #E3CDB2}
-.slot b{font-size:14.5px;color:var(--bronze);display:block}
-.slot small{color:#8A7857;font-size:12.5px}
-.slot label{flex:none;border:1px solid var(--rose-deep);color:var(--rose-deep);border-radius:999px;padding:10px 16px;
- font-weight:800;font-size:13px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
-.slot input{display:none}
-.size-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--blush);
- border:1px solid #EBC9B8;border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
-.badge{background:#55634F;color:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:12px;white-space:nowrap}
-.badge.over{background:#9A5344}
-#downloadBtn{width:100%}
-
 /* ---------- CHAMPAGNE · DUSTY ROSE · SAGE (reference palette) ---------- */
 body{background:var(--champagne-bg)}
 main{background:var(--cream);box-shadow:0 0 90px rgba(96,72,48,.35);
@@ -406,15 +382,6 @@ footer{background:linear-gradient(180deg,var(--sage-deep),#46543F);color:var(--p
 footer .dev{color:var(--champagne)}
 footer .sig{color:var(--gold-l)}
 #toast{background:var(--sage-deep);color:var(--pearl);border-color:var(--gold-l)}
-/* studio */
-#studioBtn{background:linear-gradient(135deg,var(--sage),var(--sage-deep));color:var(--pearl);
- border-color:var(--gold-l);box-shadow:0 10px 26px rgba(85,99,79,.45)}
-#studio{background:var(--cream);border-top-color:var(--gold)}
-#studio h2{color:var(--bronze)}
-#studioClose{border-color:var(--sage);color:var(--sage-deep)}
-.slot b{color:var(--bronze)}
-.slot label{border-color:var(--sage);color:var(--sage-deep)}
-.size-row{background:var(--blush);border-color:#EBC9B8}
 /* slow, luxurious motion: line-by-line crossfade, still artwork, faint zoom */
 .fade-line{opacity:0;transform:translateY(12px);
  transition:opacity 1.15s ease,transform 1.15s ease;
@@ -429,7 +396,7 @@ section.in .fade-line,footer.in .fade-line{opacity:1;transform:none}
 }
 /* Chat/file previews that don't run JavaScript must never trap guests
    behind the closed book: show the invitation itself, unlocked. */
-html:not(.js) #cover,html:not(.js) #musicPill,html:not(.js) #studioBtn,html:not(.js) #studio{display:none!important}
+html:not(.js) #cover,html:not(.js) #musicPill{display:none!important}
 html:not(.js) body.locked{overflow:auto;height:auto}
 html:not(.js) body.locked main{opacity:1;transform:none}
 html:not(.js) .fade-line{opacity:1;transform:none}
@@ -888,43 +855,6 @@ footer .dev{line-height:1.75;padding:.18em .1em .1em}
 
 <div id="toast" role="status" aria-live="polite">Address copied</div>
 
-<!-- STUDIO -->
-<button id="studioBtn" type="button" data-editor-only="true">✎ Customize &amp; Export</button>
-<aside id="studio" data-editor-only="true" aria-label="Customize and export studio">
- <div class="wrap">
-  <button id="studioClose" type="button">Close</button>
-  <h2>Customize &amp; Export</h2>
-  <p>Add your own song and photos, then download a clean, standalone <b>index.html</b> to share with guests. Images are resized to max 960px (the HD bougainvillea canopy keeps up to 1600px) and compressed automatically. Guests should open the downloaded file in Safari or Chrome — a WhatsApp/Files preview may not run the tap-to-open.</p>
-
-  <div class="slot">
-   <div><b>Wedding Song (MP3)</b><small id="audioName">A soft romantic instrumental plays by default — upload your own song to replace it</small></div>
-   <label>Upload MP3<input type="file" id="audioInput" accept="audio/*,.mp3"></label>
-  </div>
-  <div class="slot">
-   <div><b>1. Royal Arch Couple</b><small>Invitation portrait</small></div>
-   <label>Replace<input type="file" accept="image/*" data-slot="arch"></label>
-  </div>
-  <div class="slot">
-   <div><b>2. Sangeet Card Couple</b><small>Engagement &amp; Sangeet card</small></div>
-   <label>Replace<input type="file" accept="image/*" data-slot="sangeet"></label>
-  </div>
-  <div class="slot">
-   <div><b>3. Marriage Card Couple</b><small>Mandap card in Wedding Festivities</small></div>
-   <label>Replace<input type="file" accept="image/*" data-slot="mandap"></label>
-  </div>
-  <div class="slot">
-   <div><b>4. Wedding Ceremony Couple</b><small>Grand Wedding Ceremony card — your cartoon couple illustration</small></div>
-   <label>Replace<input type="file" accept="image/*" data-slot="ceremony"></label>
-  </div>
-
-  <div class="size-row">
-   <span>Estimated file size<br><b id="sizeText">Calculating…</b></span>
-   <span class="badge" id="sizeBadge">GitHub Ready &lt;25 MB</span>
-  </div>
-  <button class="btn sage" id="downloadBtn" type="button">Download index.html</button>
-  <p id="exportMsg" aria-live="polite"></p>
- </div>
-</aside>
 
 <script>
 (function(){
@@ -1228,146 +1158,6 @@ $("#copyBtn").addEventListener("click",function(){
  }
 });
 
-/* ---------- studio (editor only; absent in exported file) ---------- */
-var studio=$("#studio");
-if(studio){
- var assetBytes=0;
- function updateSize(){
-  var htmlLen=document.documentElement.outerHTML.length;
-  var audioLen=(audio.getAttribute("src")||"").length;
-  var total=htmlLen+assetBytes*1.37+audioLen;
-  var mb=total/1048576;
-  $("#sizeText").textContent="≈ "+mb.toFixed(2)+" MB";
-  var badge=$("#sizeBadge"),ok=mb<25;
-  badge.textContent=ok?"GitHub Ready <25 MB":"Over 25 MB — use a smaller MP3";
-  badge.classList.toggle("over",!ok);
- }
- /* measure built-in artwork so the estimate is honest */
- var seen={};
- $$("img").forEach(function(img){
-  var src=img.getAttribute("src");
-  if(!src||src.indexOf("data:")===0||seen[src])return;seen[src]=1;
-  fetch(src).then(function(r){return r.blob();}).then(function(b){
-   assetBytes+=b.size;updateSize();}).catch(function(){});
- });
- updateSize();
-
- $("#studioBtn").addEventListener("click",function(){studio.classList.add("open");});
- $("#studioClose").addEventListener("click",function(){studio.classList.remove("open");});
-
- $("#audioInput").addEventListener("change",function(e){
-  var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){
-   stopMusic();audio.src=r.result;
-   $("#audioName").textContent=f.name+" — plays when the book opens";
-   updateSize();showToast("Song added");
-  };
-  r.readAsDataURL(f);
- });
-
- var slotTargets={arch:["#imgArch"],sangeet:["#imgSangeet"],mandap:["#imgMandap"],ceremony:["#imgCeremony"]};
- $$("input[data-slot]").forEach(function(input){
-  input.addEventListener("change",function(e){
-   var f=e.target.files[0];if(!f)return;
-   var url=URL.createObjectURL(f),im=new Image();
-   im.onload=function(){
-    var scale=Math.min(1,960/Math.max(im.width,im.height));
-    var cv=document.createElement("canvas");
-    cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);
-    cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-    var data=cv.toDataURL("image/webp",0.82);
-    if(data.indexOf("data:image/webp")!==0)data=cv.toDataURL("image/jpeg",0.82);
-    slotTargets[input.getAttribute("data-slot")].forEach(function(sel){
-     $$(sel).forEach(function(el){el.src=data;});});
-    URL.revokeObjectURL(url);updateSize();showToast("Photo updated");
-   };
-   im.src=url;
-  });
- });
-
- function fetchData(src){
-  if(src.indexOf("data:")===0)return Promise.resolve(src);
-  return fetch(src).then(function(r){return r.blob();}).then(function(b){
-   return new Promise(function(res){
-    var r=new FileReader();r.onload=function(){res(r.result);};
-    r.onerror=function(){res(null);};r.readAsDataURL(b);});
-  }).catch(function(){return null;});
- }
- function imgToData(src){
-  if(!src)return Promise.resolve(null);
-  return new Promise(function(resolve){
-   var im=new Image();
-   im.onload=function(){
-    try{
-     /* the bougainvillea canopy keeps extra resolution so it stays HD */
-     var cap=src.indexOf("bougainvillea")>-1?1600:960;
-     var scale=Math.min(1,cap/Math.max(im.naturalWidth,im.naturalHeight));
-     var cv=document.createElement("canvas");
-     cv.width=Math.max(1,Math.round(im.naturalWidth*scale));
-     cv.height=Math.max(1,Math.round(im.naturalHeight*scale));
-     var cx=cv.getContext("2d");
-     cx.drawImage(im,0,0,cv.width,cv.height);
-     /* WebP keeps the canopy's transparency; only flatten for JPEG */
-     var data=cv.toDataURL("image/webp",0.85);
-     if(data.indexOf("data:image/webp")!==0){
-      var flat=document.createElement("canvas");
-      flat.width=cv.width;flat.height=cv.height;
-      var fx=flat.getContext("2d");
-      fx.fillStyle="#FFF8EE";fx.fillRect(0,0,flat.width,flat.height);
-      fx.drawImage(cv,0,0);
-      data=flat.toDataURL("image/jpeg",0.82);
-     }
-     resolve(data);
-    }catch(e){fetchData(src).then(resolve);}
-   };
-   im.onerror=function(){fetchData(src).then(resolve);};
-   im.src=src;
-  });
- }
- $("#downloadBtn").addEventListener("click",function(){
-  var msg=$("#exportMsg");msg.textContent="Preparing your standalone invitation…";
-  var clone=document.documentElement.cloneNode(true);
-  /* strip the editor, reset to the closed-book guest view */
-  Array.prototype.forEach.call(clone.querySelectorAll("[data-editor-only]"),
-   function(el){el.remove();});
-  var cBody=clone.querySelector("body");cBody.classList.add("locked");cBody.classList.remove("opened");
-  var cCover=clone.querySelector("#cover");
-  cCover.classList.remove("open");cCover.removeAttribute("style");
-  var cPill=clone.querySelector("#musicPill");
-  cPill.innerHTML="♪&nbsp; Play Music";
-  var cToast=clone.querySelector("#toast");cToast.classList.remove("show");
-  var cScroll=clone.querySelector("#scrollWrap");cScroll.classList.remove("scroll-open");
-  Array.prototype.forEach.call(clone.querySelectorAll(".in"),
-   function(el){el.classList.remove("in");});
-  clone.classList.remove("js");
-  if(!clone.className)clone.removeAttribute("class");
-  ["#mandalaPetals"].forEach(function(sel){
-   var el=clone.querySelector(sel);if(el)el.innerHTML="";});
-  Array.prototype.forEach.call(clone.querySelectorAll(".fade-line"),
-   function(el){el.classList.remove("fade-line");el.removeAttribute("style");});
-  var cHint=clone.querySelector("#pullHint");
-  if(cHint){cHint.textContent="Tap or pull the tassel";cHint.style.display="";}
-  var cTassel=clone.querySelector("#tassel");
-  if(cTassel)cTassel.setAttribute("aria-expanded","false");
-  ["#cdD","#cdH","#cdM","#cdS"].forEach(function(sel){
-   var el=clone.querySelector(sel);if(el)el.textContent="—";});
-  var imgs=Array.prototype.slice.call(clone.querySelectorAll("img")),failed=0;
-  Promise.all(imgs.map(function(img){
-   return imgToData(img.getAttribute("src")).then(function(data){
-    if(data)img.src=data;else failed++;});
-  })).then(function(){
-   var html="<!doctype html>\n"+clone.outerHTML;
-   var a=document.createElement("a");
-   a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
-   a.download="index.html";document.body.appendChild(a);a.click();a.remove();
-   msg.textContent=failed
-    ?"Downloaded, but "+failed+" photo(s) could not be embedded — please download again before sharing."
-    :"Downloaded — one standalone index.html, ready to share. Guests should open it in Safari or Chrome, not a chat preview.";
-   showToast("index.html downloaded");
-  });
- });
-}
 })();
 </script>
 </body>
